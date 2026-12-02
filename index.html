@@ -3,417 +3,469 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b14">
-<title>Deep Learning Practical – 10 Programs</title>
+<title>Generative AI Lab – 10 Programs</title>
 <style>
-:root{--bg:#090b14;--panel:#111625;--panel2:#0c1220;--line:#222d43;--text:#edf2ff;--muted:#96a3bb;--accent:#8b7cff;--cyan:#54d6e8;--green:#8be0b0}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#201a48 0,transparent 38%),radial-gradient(ellipse at 100% 20%,#102b3b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
-.wrap{width:min(100% - 32px,1050px);margin:auto}.hero{padding:54px 0 28px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:12px 0;color:#fff;letter-spacing:-.04em}.hero p{color:var(--muted);max-width:700px;margin:12px 0 22px}.chips{display:flex;gap:9px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#111827aa;color:#cbd5e8;border-radius:99px;padding:6px 11px;font-size:12px}
-.notice{background:#111827;border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:#c4cde0;font-size:13px;margin:12px 0 24px}.notice strong{color:#fff}.jump{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 30px}.jump a{color:#cbd4e7;text-decoration:none;border:1px solid var(--line);background:#111625;border-radius:9px;padding:7px 10px;font-size:12px}.jump a:hover{border-color:var(--accent);color:#fff}
-.experiment{background:linear-gradient(145deg,#121a2a,#0d1320);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 12px 35px #0003;scroll-margin-top:18px}.exp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.number{font-size:10px;letter-spacing:.16em;color:var(--cyan);font-weight:800}.exp-head h2{font-size:clamp(19px,3vw,25px);margin:5px 0 0;letter-spacing:-.02em}.top-link{font-size:12px;color:var(--muted);text-decoration:none;white-space:nowrap}.section-label{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#aebbd1;font-size:11px;font-weight:800;letter-spacing:.12em;margin:14px 0 8px}.copy-btn{border:1px solid #5148a8;background:#27214f;color:#e5e1ff;border-radius:8px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:0}.copy-btn:hover{background:#393075}.copy-btn.copied{background:#153b31;border-color:#347b62;color:#a9f2cf}.copy-icon{font-size:15px;margin-right:5px}pre{margin:0;padding:17px 18px;overflow:auto;background:#080d17;border:1px solid #202b40;border-radius:11px;color:#dce7fb;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;tab-size:4}pre code{font:inherit;white-space:pre}.output-label{margin-top:18px}.copy-btn.secondary{background:#142a32;border-color:#285563;color:#b9edf4}.copy-btn.secondary:hover{background:#1c3b46}pre.output{background:#091713;border-color:#1b4438;color:#a9e9c5}.footer{color:#7f8ca5;text-align:center;padding:28px 0 45px;font-size:12px}
-@media(max-width:600px){.hero{padding-top:35px}.experiment{padding:15px;border-radius:14px}.exp-head{margin-bottom:12px}pre{font-size:12px;padding:13px}.section-label{font-size:10px}.copy-btn{padding:6px 8px}}
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#0d1528;--text:#eaf0ff;--muted:#9ba9c7;--accent:#8b7cff;--line:#273451;--green:#80e0b0}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#090e1c,#111a32);color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:42px 20px 28px;text-align:center;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:clamp(26px,5vw,40px);letter-spacing:.3px}
+header p{color:var(--muted);margin:8px 0 0}
+main{max-width:1000px;margin:28px auto;padding:0 16px 60px}
+.note,.experiment{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:18px 0;padding:20px;box-shadow:0 10px 30px #0002}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:15px;margin:18px 0 8px;color:#c9d2ff}
+.meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+.code-wrap{position:relative;margin:10px 0 14px}
+pre{margin:0;padding:18px 16px;background:var(--panel2);border:1px solid #263552;border-radius:12px;overflow:auto;color:#dce7ff;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.copy{position:absolute;right:9px;top:9px;border:1px solid #58658a;background:#202c49;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px}
+.copy:hover{background:#35456d}
+.output{background:#081326;border:1px solid #1f3c3a;border-radius:12px;padding:14px 16px;color:var(--green);white-space:pre-wrap;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.output-label{color:#9ee7c3;font-weight:650;font-size:13px;margin:14px 0 7px}
+ul{color:var(--muted);padding-left:22px}
+footer{text-align:center;color:var(--muted);padding:20px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263653;color:white;padding:9px 15px;border-radius:9px;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:600px){.note,.experiment{padding:15px}pre{font-size:12px;padding:42px 12px 14px}.copy{top:7px;right:7px}}
 </style>
 </head>
 <body>
-<header class="wrap hero" id="top">
-  <div class="eyebrow">Practical record · Deep Learning</div>
-  <h1>10 Python Programs<br>with Code & Output</h1>
-  <p>All ten experiments in one page. Each program has its expected output and separate copy buttons, so you can quickly copy the code or output.</p>
-  <div class="chips"><span class="chip">10 Experiments</span><span class="chip">NumPy + PyTorch</span><span class="chip">Copy-ready code</span><span class="chip">Single HTML file</span></div>
+<header>
+<h1>Generative AI Lab</h1>
+<p>All 10 experiments · Python code and expected outputs · Copy-ready</p>
 </header>
-<main class="wrap">
-  <div class="notice"><strong>Note:</strong> These are the codes and outputs from your uploaded practical document, arranged by experiment number. The original document also mentions this common setup command: <code>pip install -q torch torchvision pytorch-lightning tensorboard</code>. Notebook-only commands are shown as comments where needed; run those in Jupyter Notebook.</div>
-  <nav class="jump" aria-label="Jump to experiment"><a href="#experiment-1">EX 01</a><a href="#experiment-2">EX 02</a><a href="#experiment-3">EX 03</a><a href="#experiment-4">EX 04</a><a href="#experiment-5">EX 05</a><a href="#experiment-6">EX 06</a><a href="#experiment-7">EX 07</a><a href="#experiment-8">EX 08</a><a href="#experiment-9">EX 09</a><a href="#experiment-10">EX 10</a></nav>
-  
-    <article class="experiment" id="experiment-1">
-      <div class="exp-head">
-        <div><span class="number">EXPERIMENT 01</span><h2>Forward Pass in NumPy</h2></div>
-        <a class="top-link" href="#top">↑ Top</a>
-      </div>
-      <div class="section-label"><span>PYTHON CODE</span><button class="copy-btn" type="button" data-copy="code-1" aria-label="Copy code"><span class="copy-icon">▢</span> Copy code</button></div>
-      <pre><code id="code-1">import numpy as np
+<main>
+<section class="note">
+<h2>Common Pre-Installation (Google Colab)</h2>
+<p class="meta">Run this single code cell once at the beginning of your Google Colab notebook before executing the 10 experiments.</p>
+<h3>One-time setup code</h3>
+<div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre># GENERATIVE AI - COMMON PRE-INSTALLATION
 
-np.random.seed(0)
-X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
-W1 = np.random.randn(2, 3)
-W2 = np.random.randn(3, 1)
+# 1. Install required libraries
+!pip install -q ollama requests fastapi uvicorn httpx sentence-transformers scikit-learn numpy chromadb pypdf langchain-text-splitters rank-bm25
 
-h = np.maximum(0, X @ W1)
-y = 1 / (1 + np.exp(-(h @ W2)))
-print(y)</code></pre>
-      <div class="section-label output-label"><span>EXPECTED OUTPUT</span><button class="copy-btn secondary" type="button" data-copy="output-1"><span class="copy-icon">▢</span> Copy output</button></div>
-      <pre class="output"><code id="output-1">[[0.5       ]
- [0.86370131]
- [0.81971456]
- [0.96957717]]</code></pre>
-    </article>
+# 2. Install and start Ollama
+!curl -fsSL https://ollama.com/install.sh | sh
 
-    <article class="experiment" id="experiment-2">
-      <div class="exp-head">
-        <div><span class="number">EXPERIMENT 02</span><h2>Backpropagation in NumPy</h2></div>
-        <a class="top-link" href="#top">↑ Top</a>
-      </div>
-      <div class="section-label"><span>PYTHON CODE</span><button class="copy-btn" type="button" data-copy="code-2" aria-label="Copy code"><span class="copy-icon">▢</span> Copy code</button></div>
-      <pre><code id="code-2">import numpy as np
+import subprocess
+import time
+import requests
+import ollama
 
-np.random.seed(1)
-X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
-y = np.array([[0], [1], [1], [0]])
-W1, b1 = np.random.randn(2, 4), np.zeros(4)
-W2, b2 = np.random.randn(4, 1), np.zeros(1)
-sig = lambda z: 1 / (1 + np.exp(-z))
+# Start Ollama server
+subprocess.Popen(
+    ["ollama", "serve"],
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL
+)
 
-for i in range(5001):
-    a = sig(X @ W1 + b1)
-    p = sig(a @ W2 + b2)
-    d2 = (p - y) * p * (1 - p)
-    d1 = d2 @ W2.T * a * (1 - a)
-    W2 -= 0.5 * a.T @ d2
-    b2 -= 0.5 * d2.sum(0)
-    W1 -= 0.5 * X.T @ d1
-    b1 -= 0.5 * d1.sum(0)
-    if i % 1000 == 0:
-        print(i, ((p - y) ** 2).mean())
-print(p.round(2))</code></pre>
-      <div class="section-label output-label"><span>EXPECTED OUTPUT</span><button class="copy-btn secondary" type="button" data-copy="output-2"><span class="copy-icon">▢</span> Copy output</button></div>
-      <pre class="output"><code id="output-2">0 0.26492080137612617
-1000 0.0092373803402633
-2000 0.00230151655445914
-3000 0.0012164901913738176
-4000 0.0008073584764733662
-5000 0.0005975813429730062
-[[0.01]
- [0.98]
- [0.97]
- [0.03]]</code></pre>
-    </article>
+# Wait for server
+for i in range(30):
+    try:
+        requests.get("http://localhost:11434", timeout=2)
+        break
+    except:
+        time.sleep(1)
 
-    <article class="experiment" id="experiment-3">
-      <div class="exp-head">
-        <div><span class="number">EXPERIMENT 03</span><h2>Adam Optimizer from Scratch</h2></div>
-        <a class="top-link" href="#top">↑ Top</a>
-      </div>
-      <div class="section-label"><span>PYTHON CODE</span><button class="copy-btn" type="button" data-copy="code-3" aria-label="Copy code"><span class="copy-icon">▢</span> Copy code</button></div>
-      <pre><code id="code-3">import numpy as np
+# 3. Download required AI models
+ollama.pull("llama3.2:1b")
+ollama.pull("llama3.2:3b")
 
-np.random.seed(1)
-X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
-y = np.array([[0], [1], [1], [0]])
-P = [np.random.randn(2, 4), np.zeros(4), np.random.randn(4, 1), np.zeros(1)]
-m = [np.zeros_like(p) for p in P]
-v = [np.zeros_like(p) for p in P]
-sig = lambda z: 1 / (1 + np.exp(-z))
+# 4. Check installation
+print("Ollama Status:", requests.get(
+    "http://localhost:11434"
+).status_code)
 
-for t in range(1, 2001):
-    a = sig(X @ P[0] + P[1])
-    p = sig(a @ P[2] + P[3])
-    d2 = (p - y) * p * (1 - p)
-    d1 = d2 @ P[2].T * a * (1 - a)
-    G = [X.T @ d1, d1.sum(0), a.T @ d2, d2.sum(0)]
-    for k in range(4):
-        m[k] = 0.9 * m[k] + 0.1 * G[k]
-        v[k] = 0.999 * v[k] + 0.001 * G[k] ** 2
-        P[k] -= 0.05 * (m[k] / (1 - 0.9 ** t)) / (np.sqrt(v[k] / (1 - 0.999 ** t)) + 1e-8)
-    if t % 500 == 0:
-        print(t, ((p - y) ** 2).mean())
-print(p.round(2))</code></pre>
-      <div class="section-label output-label"><span>EXPECTED OUTPUT</span><button class="copy-btn secondary" type="button" data-copy="output-3"><span class="copy-icon">▢</span> Copy output</button></div>
-      <pre class="output"><code id="output-3">500 0.000496713227503653
-1000 0.00014525904113733352
-1500 6.966527369401401e-05
-2000 4.026820201433972e-05
-[[0.  ]
- [0.99]
- [0.99]
- [0.01]]</code></pre>
-    </article>
+print("Installed Models:")
+for model in ollama.list()["models"]:
+    print(model["model"])
 
-    <article class="experiment" id="experiment-4">
-      <div class="exp-head">
-        <div><span class="number">EXPERIMENT 04</span><h2>PyTorch Gradient Verification</h2></div>
-        <a class="top-link" href="#top">↑ Top</a>
-      </div>
-      <div class="section-label"><span>PYTHON CODE</span><button class="copy-btn" type="button" data-copy="code-4" aria-label="Copy code"><span class="copy-icon">▢</span> Copy code</button></div>
-      <pre><code id="code-4">import torch
+print("\\nAll Generative AI Libraries Installed Successfully!")</pre></div>
+<p class="meta">Note: Run this cell in a fresh Colab runtime. The Ollama server is started inside the runtime; the FastAPI app from Experiment 1 is launched separately when needed.</p>
+</section>
 
-x = torch.tensor([1., 2., 3.])
-w = torch.tensor([0.1, 0.2, 0.3], requires_grad=True)
+<!-- EXPERIMENT 1 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 01</div><h2>Local LLM Integration</h2>
+<h3>Code</h3>
+<div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama, requests
 
-loss = (w @ x - 2) ** 2
-loss.backward()
+# Method 1: REST API
+data = {
+    "model": "llama3.2:1b",
+    "prompt": "What is Generative AI?",
+    "stream": False
+}
+r = requests.post("http://localhost:11434/api/generate", json=data)
+print(r.json()["response"])
 
-manual = 2 * (w.detach() @ x - 2) * x
-print(&quot;PyTorch :&quot;, w.grad)
-print(&quot;Manual :&quot;, manual)
-print(&quot;Match :&quot;, torch.allclose(w.grad, manual))</code></pre>
-      <div class="section-label output-label"><span>EXPECTED OUTPUT</span><button class="copy-btn secondary" type="button" data-copy="output-4"><span class="copy-icon">▢</span> Copy output</button></div>
-      <pre class="output"><code id="output-4">PyTorch : tensor([-1.2000, -2.4000, -3.6000])
-Manual : tensor([-1.2000, -2.4000, -3.6000])
-Match : True</code></pre>
-    </article>
+# Method 2: Python client
+res = ollama.chat(
+    model="llama3.2:1b",
+    messages=[{"role": "user", "content": "Name two uses of embeddings."}]
+)
+print(res["message"]["content"])
 
-    <article class="experiment" id="experiment-5">
-      <div class="exp-head">
-        <div><span class="number">EXPERIMENT 05</span><h2>Modular PyTorch Project</h2></div>
-        <a class="top-link" href="#top">↑ Top</a>
-      </div>
-      <div class="section-label"><span>PYTHON CODE</span><button class="copy-btn" type="button" data-copy="code-5" aria-label="Copy code"><span class="copy-icon">▢</span> Copy code</button></div>
-      <pre><code id="code-5">import os
-os.makedirs(&#x27;modular&#x27;, exist_ok=True)
+# Method 3: Our own API using FastAPI (save as local_llm.py)
+from fastapi import FastAPI
 
-# Create modular/data.py
-import torch
-from torchvision import datasets, transforms
+app = FastAPI()
 
-def loader(train):
-    d = datasets.FashionMNIST(&quot;data&quot;, train=train, download=True, transform=transforms.ToTensor())
-    return torch.utils.data.DataLoader(d, batch_size=64, shuffle=train)
+@app.get("/ask")
+def ask(prompt: str):
+    res = ollama.chat(
+        model="llama3.2:1b",
+        messages=[{"role": "user", "content": prompt}]
+    )
+    return {"answer": res["message"]["content"]}
 
-# Create modular/model.py
-import torch.nn as nn
+# Run in terminal:
+# uvicorn local_llm:app --port 8000</pre></div>
+<div class="output-label">Expected output (sample)</div><div class="output">Generative AI is AI that creates new content such as text, images and code.
+Embeddings are used for semantic search and for comparing text similarity.
 
-model = nn.Sequential(nn.Flatten(), nn.Linear(784, 128), nn.ReLU(), nn.Linear(128, 10))
+Browser: http://localhost:8000/ask?prompt=Hello
+{"answer":"Hello! How can I help you today?"}</div>
+</section>
 
-# Create modular/train.py
-import torch
-from data import loader
-from model import model
+<!-- EXPERIMENT 2 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 02</div><h2>Text Similarity Analysis</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
 
-opt = torch.optim.Adam(model.parameters())
-loss_fn = torch.nn.CrossEntropyLoss()
+model = SentenceTransformer("all-MiniLM-L6-v2")
 
-for e in range(2):
-    tl, tot = loader(True), 0
-    for x, y in tl:
-        opt.zero_grad()
-        loss = loss_fn(model(x), y)
-        loss.backward()
-        opt.step()
-        tot += loss.item()
-    print(&quot;Epoch&quot;, e + 1, &quot;Loss&quot;, round(tot / len(tl), 4))
+sentences = [
+    "The cat sits on the mat.",
+    "A kitten is resting on the rug.",
+    "Stock markets fell sharply today."
+]
 
-with torch.no_grad():
-    ok = sum((model(x).argmax(1) == y).sum().item() for x, y in loader(False))
-print(&quot;Accuracy:&quot;, ok / 100, &quot;%&quot;)
+vectors = model.encode(sentences)  # text to numbers
+print("Vector shape:", vectors.shape)
+print(cosine_similarity(vectors).round(2))</pre></div>
+<div class="output-label">Output</div><div class="output">Vector shape: (3, 384)
+[[1.   0.66 0.04]
+ [0.66 1.   0.05]
+ [0.04 0.05 1.  ]]</div>
+</section>
 
-# Run in Jupyter:
-# %run modular/train.py</code></pre>
-      <div class="section-label output-label"><span>EXPECTED OUTPUT</span><button class="copy-btn secondary" type="button" data-copy="output-5"><span class="copy-icon">▢</span> Copy output</button></div>
-      <pre class="output"><code id="output-5">Epoch 1 Loss 0.548
-Epoch 2 Loss 0.4009
-Accuracy: 85.38 %</code></pre>
-    </article>
+<!-- EXPERIMENT 3 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 03</div><h2>Vector Database Setup</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import chromadb
+from sentence_transformers import SentenceTransformer
 
-    <article class="experiment" id="experiment-6">
-      <div class="exp-head">
-        <div><span class="number">EXPERIMENT 06</span><h2>CNN for Image Classification</h2></div>
-        <a class="top-link" href="#top">↑ Top</a>
-      </div>
-      <div class="section-label"><span>PYTHON CODE</span><button class="copy-btn" type="button" data-copy="code-6" aria-label="Copy code"><span class="copy-icon">▢</span> Copy code</button></div>
-      <pre><code id="code-6">import torch
-import torch.nn as nn
-from torch.utils.data import DataLoader
-from torchvision import datasets, transforms
+model = SentenceTransformer("all-MiniLM-L6-v2")
+col = chromadb.Client().get_or_create_collection("docs")
 
-tf = transforms.ToTensor()
-train = DataLoader(datasets.FashionMNIST(&quot;data&quot;, True, transform=tf, download=True), 64, shuffle=True)
-test = DataLoader(datasets.FashionMNIST(&quot;data&quot;, False, transform=tf), 1000)
+docs = [
+    "Python is used for data science.",
+    "The Eiffel Tower is in Paris.",
+    "Vector databases store embeddings.",
+    "Mount Everest is the highest mountain."
+]
 
-model = nn.Sequential(nn.Conv2d(1, 16, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2),
-                      nn.Flatten(), nn.Linear(16 * 14 * 14, 10))
-opt = torch.optim.Adam(model.parameters())
+# Store documents and embeddings
+col.add(
+    ids=["1", "2", "3", "4"],
+    documents=docs,
+    embeddings=model.encode(docs).tolist()
+)
 
-for e in range(2):
-    tot = 0
-    for x, y in train:
-        opt.zero_grad()
-        loss = nn.functional.cross_entropy(model(x), y)
-        loss.backward()
-        opt.step()
-        tot += loss.item()
-    print(&quot;Epoch&quot;, e + 1, &quot;Loss&quot;, round(tot / len(train), 4))
+# Search
+q = model.encode(["Where do we store embeddings?"]).tolist()
+res = col.query(query_embeddings=q, n_results=2)
+print(res["documents"][0])</pre></div>
+<div class="output-label">Output</div><div class="output">['Vector databases store embeddings.', 'Python is used for data science.']</div>
+</section>
 
-with torch.no_grad():
-    ok = sum((model(x).argmax(1) == y).sum().item() for x, y in test)
-print(&quot;Accuracy:&quot;, ok / 100, &quot;%&quot;)</code></pre>
-      <div class="section-label output-label"><span>EXPECTED OUTPUT</span><button class="copy-btn secondary" type="button" data-copy="output-6"><span class="copy-icon">▢</span> Copy output</button></div>
-      <pre class="output"><code id="output-6">Epoch 1 Loss 0.4884
-Epoch 2 Loss 0.3344
-Accuracy: 87.46 %</code></pre>
-    </article>
+<!-- EXPERIMENT 4 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 04</div><h2>Document Processing</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-    <article class="experiment" id="experiment-7">
-      <div class="exp-head">
-        <div><span class="number">EXPERIMENT 07</span><h2>LSTM Sequence Modeling</h2></div>
-        <a class="top-link" href="#top">↑ Top</a>
-      </div>
-      <div class="section-label"><span>PYTHON CODE</span><button class="copy-btn" type="button" data-copy="code-7" aria-label="Copy code"><span class="copy-icon">▢</span> Copy code</button></div>
-      <pre><code id="code-7">import torch
-import torch.nn as nn
+text = """Generative AI creates new content such as text, images and code.
 
-s = torch.sin(torch.linspace(0, 50, 500))
-X = torch.stack([s[i:i + 10] for i in range(490)]).unsqueeze(-1)
-y = s[10:]
+RAG retrieves relevant documents and gives them to an LLM to answer questions.
 
-lstm, fc = nn.LSTM(1, 16, batch_first=True), nn.Linear(16, 1)
-opt = torch.optim.Adam(list(lstm.parameters()) + list(fc.parameters()), 0.01)
+Embeddings convert text into numbers so that similar meanings are close together."""
 
-for e in range(101):
-    pred = fc(lstm(X)[0][:, -1]).squeeze()
-    loss = ((pred - y) ** 2).mean()
-    opt.zero_grad()
-    loss.backward()
-    opt.step()
-    if e % 20 == 0:
-        print(&quot;Epoch&quot;, e, &quot;Loss&quot;, round(loss.item(), 5))
-print(&quot;Actual :&quot;, y[:3].numpy().round(3))
-print(&quot;Predicted:&quot;, pred[:3].detach().numpy().round(3))</code></pre>
-      <div class="section-label output-label"><span>EXPECTED OUTPUT</span><button class="copy-btn secondary" type="button" data-copy="output-7"><span class="copy-icon">▢</span> Copy output</button></div>
-      <pre class="output"><code id="output-7">Epoch 0 Loss 0.5996
-Epoch 20 Loss 0.05403
-Epoch 40 Loss 0.00569
-Epoch 60 Loss 0.00112
-Epoch 80 Loss 0.00036
-Epoch 100 Loss 0.00013
-Actual : [0.843 0.892 0.933]
-Predicted: [0.837 0.884 0.923]</code></pre>
-    </article>
+# To read a PDF instead:
+# from pypdf import PdfReader
+# text = "".join(p.extract_text() for p in PdfReader("file.pdf").pages)
 
-    <article class="experiment" id="experiment-8">
-      <div class="exp-head">
-        <div><span class="number">EXPERIMENT 08</span><h2>Training Monitoring and Visualization</h2></div>
-        <a class="top-link" href="#top">↑ Top</a>
-      </div>
-      <div class="section-label"><span>PYTHON CODE</span><button class="copy-btn" type="button" data-copy="code-8" aria-label="Copy code"><span class="copy-icon">▢</span> Copy code</button></div>
-      <pre><code id="code-8">import torch
-from torch.utils.tensorboard import SummaryWriter
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=100,
+    chunk_overlap=10
+)
+chunks = splitter.split_text(text)
 
-writer = SummaryWriter(&quot;runs&quot;)
-X = torch.randn(100, 10)
-y = X.sum(1, keepdim=True)
-model = torch.nn.Linear(10, 1)
-opt = torch.optim.SGD(model.parameters(), lr=0.1)
-sched = torch.optim.lr_scheduler.StepLR(opt, step_size=10, gamma=0.5)
+print("Total chunks:", len(chunks))
+for c in chunks:
+    print("-", c)</pre></div>
+<div class="output-label">Output</div><div class="output">Total chunks: 3
+- Generative AI creates new content such as text, images and code.
+- RAG retrieves relevant documents and gives them to an LLM to answer questions.
+- Embeddings convert text into numbers so that similar meanings are close together.</div>
+</section>
 
-for e in range(30):
-    loss = ((model(X) - y) ** 2).mean()
-    opt.zero_grad()
-    loss.backward()
-    opt.step()
-    sched.step()
-    writer.add_scalar(&quot;loss&quot;, loss, e)
-    writer.add_scalar(&quot;lr&quot;, opt.param_groups[0][&quot;lr&quot;], e)
-    if e % 5 == 0:
-        print(&quot;Epoch&quot;, e, &quot;Loss&quot;, round(loss.item(), 4), &quot;LR&quot;, opt.param_groups[0][&quot;lr&quot;])
+<!-- EXPERIMENT 5 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 05</div><h2>Basic RAG System</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import chromadb, ollama
+from sentence_transformers import SentenceTransformer
 
-# Run these commands in Jupyter:
-# %load_ext tensorboard
-# %tensorboard --logdir runs</code></pre>
-      <div class="section-label output-label"><span>EXPECTED OUTPUT</span><button class="copy-btn secondary" type="button" data-copy="output-8"><span class="copy-icon">▢</span> Copy output</button></div>
-      <pre class="output"><code id="output-8">Epoch 0 Loss 9.0317 LR 0.1
-Epoch 5 Loss 1.1034 LR 0.1
-Epoch 10 Loss 0.1977 LR 0.05
-Epoch 15 Loss 0.0928 LR 0.05
-Epoch 20 Loss 0.0447 LR 0.025
-Epoch 25 Loss 0.0314 LR 0.025</code></pre>
-    </article>
+model = SentenceTransformer("all-MiniLM-L6-v2")
+col = chromadb.Client().get_or_create_collection("rag")
 
-    <article class="experiment" id="experiment-9">
-      <div class="exp-head">
-        <div><span class="number">EXPERIMENT 09</span><h2>PyTorch Lightning Migration</h2></div>
-        <a class="top-link" href="#top">↑ Top</a>
-      </div>
-      <div class="section-label"><span>PYTHON CODE</span><button class="copy-btn" type="button" data-copy="code-9" aria-label="Copy code"><span class="copy-icon">▢</span> Copy code</button></div>
-      <pre><code id="code-9">import torch
-import pytorch_lightning as pl
-from torch.utils.data import DataLoader
-from torchvision import datasets, transforms
+# 1) Store chunks
+chunks = [
+    "RAG retrieves documents and uses them to answer questions.",
+    "ChromaDB is a vector database that stores embeddings.",
+    "Ollama runs large language models on a local computer."
+]
+col.add(
+    ids=["0", "1", "2"],
+    documents=chunks,
+    embeddings=model.encode(chunks).tolist()
+)
 
-class Lit(pl.LightningModule):
-    def __init__(self):
-        super().__init__()
-        self.net = torch.nn.Sequential(torch.nn.Flatten(), torch.nn.Linear(784, 128),
-                                       torch.nn.ReLU(), torch.nn.Linear(128, 10))
+# 2) Retrieve
+question = "What is ChromaDB?"
+res = col.query(
+    query_embeddings=model.encode([question]).tolist(),
+    n_results=1
+)
+context = res["documents"][0][0]
 
-    def training_step(self, batch, i):
-        x, y = batch
-        loss = torch.nn.functional.cross_entropy(self.net(x), y)
-        self.log(&quot;train_loss&quot;, loss)
-        return loss
+# 3) Generate
+prompt = f"Answer using only this context:\\n{context}\\n\\nQuestion: {question}"
+msg = [{"role": "user", "content": prompt}]
+print(ollama.chat(model="llama3.2:3b", messages=msg)["message"]["content"])</pre></div>
+<div class="output-label">Output</div><div class="output">ChromaDB is a vector database that stores embeddings.</div>
+</section>
 
-    def configure_optimizers(self):
-        return torch.optim.Adam(self.parameters())
+<!-- EXPERIMENT 6 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 06</div><h2>Advanced Search RAG</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama
+from rank_bm25 import BM25Okapi
+from sentence_transformers import SentenceTransformer, util
 
-data = datasets.FashionMNIST(&quot;data&quot;, download=True, transform=transforms.ToTensor())
-trainer = pl.Trainer(max_epochs=2, enable_progress_bar=False)
-trainer.fit(Lit(), DataLoader(data, batch_size=64))
-print(trainer.callback_metrics)</code></pre>
-      <div class="section-label output-label"><span>EXPECTED OUTPUT</span><button class="copy-btn secondary" type="button" data-copy="output-9"><span class="copy-icon">▢</span> Copy output</button></div>
-      <pre class="output"><code id="output-9">`Trainer.fit` stopped: `max_epochs=2` reached.
-{&#x27;train_loss&#x27;: tensor(0.3194)}</code></pre>
-    </article>
+model = SentenceTransformer("all-MiniLM-L6-v2")
+docs = [
+    "BM25 is a keyword search method.",
+    "Embeddings capture the meaning of text.",
+    "Hybrid search combines keyword search and vector search.",
+    "Ollama runs LLMs locally."
+]
 
-    <article class="experiment" id="experiment-10">
-      <div class="exp-head">
-        <div><span class="number">EXPERIMENT 10</span><h2>Transfer Learning with ResNet</h2></div>
-        <a class="top-link" href="#top">↑ Top</a>
-      </div>
-      <div class="section-label"><span>PYTHON CODE</span><button class="copy-btn" type="button" data-copy="code-10" aria-label="Copy code"><span class="copy-icon">▢</span> Copy code</button></div>
-      <pre><code id="code-10">import torch
-import torch.nn as nn
-from torch.utils.data import DataLoader, Subset
-from torchvision import datasets, transforms, models
+# 1) Query rewriting using the LLM
+question = "how to mix keyword and meaning based search?"
+r = ollama.chat(
+    model="llama3.2:3b",
+    messages=[{
+        "role": "user",
+        "content": "Rewrite as one short search query: " + question
+    }]
+)
+query = r["message"]["content"].strip()
+print("Rewritten query:", query)
 
-tf = transforms.Compose([transforms.Resize(64), transforms.Grayscale(3), transforms.ToTensor()])
-train = DataLoader(Subset(datasets.FashionMNIST(&quot;data&quot;, True, transform=tf, download=True), range(3000)),
-                  64, shuffle=True)
-test = DataLoader(Subset(datasets.FashionMNIST(&quot;data&quot;, False, transform=tf), range(1000)), 100)
+# 2) Keyword scores (BM25) and vector scores
+kw = BM25Okapi([d.lower().split() for d in docs]).get_scores(query.lower().split())
+vec = util.cos_sim(model.encode(query), model.encode(docs))[0].numpy()
 
-model = models.resnet18(weights=&quot;DEFAULT&quot;)
-for p in model.parameters():
-    p.requires_grad = False
-model.fc = nn.Linear(512, 10)
-opt = torch.optim.Adam(model.fc.parameters())
+# 3) Hybrid score = 50% keyword + 50% vector
+hybrid = 0.5 * (kw / (kw.max() or 1)) + 0.5 * vec
+print("Best match:", docs[hybrid.argmax()])</pre></div>
+<div class="output-label">Output (sample; LLM wording may vary)</div><div class="output">Rewritten query: hybrid search combining keyword and semantic search
+Best match: Hybrid search combines keyword search and vector search.</div>
+</section>
 
-for e in range(3):
-    tot = 0
-    for x, y in train:
-        opt.zero_grad()
-        loss = nn.functional.cross_entropy(model(x), y)
-        loss.backward()
-        opt.step()
-        tot += loss.item()
-    print(&quot;Epoch&quot;, e + 1, &quot;Loss&quot;, round(tot / len(train), 4))
+<!-- EXPERIMENT 7 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 07</div><h2>Chat Memory System</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama, json
 
-with torch.no_grad():
-    ok = sum((model(x).argmax(1) == y).sum().item() for x, y in test)
-print(&quot;Accuracy:&quot;, ok / 10, &quot;%&quot;)</code></pre>
-      <div class="section-label output-label"><span>EXPECTED OUTPUT</span><button class="copy-btn secondary" type="button" data-copy="output-10"><span class="copy-icon">▢</span> Copy output</button></div>
-      <pre class="output"><code id="output-10">Epoch 1 Loss 2.0636
-Epoch 2 Loss 1.5481
-Epoch 3 Loss 1.278
-Accuracy: 68.3 %</code></pre>
-    </article>
+history = []  # Memory = list of all messages
+
+def chat(user_text):
+    history.append({"role": "user", "content": user_text})
+    reply = ollama.chat(
+        model="llama3.2:3b",
+        messages=history
+    )["message"]["content"]
+    history.append({"role": "assistant", "content": reply})
+    return reply
+
+print(chat("Hi, my name is Ravi."))
+print(chat("What is my name?"))
+
+# Save memory to a file
+json.dump(history, open("memory.json", "w"))
+
+# Load it back later
+history = json.load(open("memory.json"))
+print("Messages remembered:", len(history))</pre></div>
+<div class="output-label">Output (sample)</div><div class="output">Nice to meet you, Ravi! How can I help you today?
+Your name is Ravi.
+Messages remembered: 4</div>
+</section>
+
+<!-- EXPERIMENT 8 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 08</div><h2>RAG Performance Evaluation</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import numpy as np
+from sentence_transformers import SentenceTransformer, util
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+docs = [
+    "RAG stands for Retrieval-Augmented Generation.",
+    "ChromaDB is a vector database.",
+    "Cosine similarity measures the angle between two vectors."
+]
+doc_emb = model.encode(docs)
+
+# Test set: (question, index of the correct document)
+tests = [
+    ("What does RAG stand for?", 0),
+    ("Which database stores vectors?", 1),
+    ("How do we measure the angle between vectors?", 2),
+    ("Name a way to stop made-up answers", 0)
+]
+
+hits, rr = [], []
+for question, correct in tests:
+    scores = util.cos_sim(model.encode(question), doc_emb)[0]
+    ranking = scores.argsort(descending=True).tolist()  # Best first
+    rank = ranking.index(correct) + 1
+    hits.append(rank <= 2)  # Correct document in top 2?
+    rr.append(1 / rank)     # Reciprocal rank
+    print(f"{question:<46} rank of correct doc = {rank}")
+
+print("Hit Rate@2:", np.mean(hits))
+print("MRR      :", round(np.mean(rr), 2))
+
+# Generation quality: generated answer vs reference answer
+generated = "RAG means Retrieval-Augmented Generation."
+reference = "RAG stands for Retrieval-Augmented Generation."
+sim = util.cos_sim(model.encode(generated), model.encode(reference))
+print("Answer similarity:", round(float(sim), 2))</pre></div>
+<div class="output-label">Output</div><div class="output">What does RAG stand for?                       rank of correct doc = 1
+Which database stores vectors?                 rank of correct doc = 1
+How do we measure the angle between vectors?   rank of correct doc = 1
+Name a way to stop made-up answers             rank of correct doc = 3
+Hit Rate@2: 0.75
+MRR      : 0.83
+Answer similarity: 0.93</div>
+</section>
+
+<!-- EXPERIMENT 9 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 09</div><h2>Intelligent AI Agent</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama
+from datetime import datetime
+
+def ask(prompt):
+    r = ollama.chat(
+        model="llama3.2:3b",
+        options={"temperature": 0},
+        messages=[{"role": "user", "content": prompt}]
+    )
+    return r["message"]["content"].strip()
+
+tools = {
+    "calculator": lambda x: str(eval(x, {"__builtins__": {}})),
+    "time": lambda x: datetime.now().strftime("%H:%M")
+}
+
+def agent(question):
+    # THINK: The LLM chooses a tool
+    choice = ask(
+        "Tools: calculator (input: maths expression), time (no input).\\n"
+        "Reply ONLY as tool|input, for example calculator|2+3\\n"
+        "Question: " + question
+    )
+    name, _, arg = choice.partition("|")
+
+    # ACT: Run the tool
+    result = tools[name.strip()](arg.strip())
+    print("Tool used:", name, "| Result:", result)
+
+    # ANSWER: LLM writes the final answer
+    return ask(
+        f"Question: {question}\\nTool result: {result}\\nAnswer in one sentence."
+    )
+
+print(agent("What is 25 * 4 + 10?"))
+print(agent("What time is it now?"))</pre></div>
+<div class="output-label">Output (time depends on when you run it)</div><div class="output">Tool used: calculator | Result: 110
+25 * 4 + 10 equals 110.
+Tool used: time | Result: 14:32
+The current time is 14:32.</div>
+</section>
+
+<!-- EXPERIMENT 10 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 10</div><h2>Multi-Agent System</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama
+
+def agent(role, task):
+    r = ollama.chat(
+        model="llama3.2:3b",
+        messages=[
+            {"role": "system", "content": role},
+            {"role": "user", "content": task}
+        ]
+    )
+    return r["message"]["content"].strip()
+
+topic = "Benefits of RAG"
+
+facts = agent("You are a researcher. Give 3 short facts.", topic)
+print("Researcher:\\n", facts)
+
+article = agent("You are a writer. Write a short paragraph from the facts.", facts)
+print("\\nWriter:\\n", article)
+
+review = agent("You are a reviewer. Give one suggestion to improve the text.", article)
+print("\\nReviewer:\\n", review)</pre></div>
+<div class="output-label">Output (sample; LLM wording may vary)</div><div class="output">Researcher:
+- RAG reduces hallucination.
+- It uses private or recent data without retraining.
+- It can show the sources of an answer.
+
+Writer:
+RAG reduces hallucination by using real documents to answer. It can use private or recent data
+without retraining the model. It can also show its sources, which builds trust.
+
+Reviewer:
+Add one example of where RAG is used, such as a company help-desk chatbot.</div>
+</section>
 </main>
-<footer class="wrap footer">Deep Learning Practical · All 10 experiments in one HTML file</footer>
+<footer>Generative AI Practical – Code & Output Reference</footer>
+<div class="toast" id="toast">Code copied!</div>
 <script>
-document.querySelectorAll('[data-copy]').forEach(button=>{
-  button.addEventListener('click',async()=>{
-    const target=document.getElementById(button.dataset.copy);
-    const text=target.innerText;
-    try{
-      await navigator.clipboard.writeText(text);
-      button.classList.add('copied');
-      const old=button.innerHTML;
-      button.innerHTML='<span class="copy-icon">✓</span> Copied!';
-      setTimeout(()=>{button.innerHTML=old;button.classList.remove('copied')},1400);
-    }catch(err){
-      const range=document.createRange();range.selectNodeContents(target);
-      const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-      button.innerHTML='<span class="copy-icon">⌘</span> Select and copy';
-    }
-  });
-});
+function copyCode(button){
+  const code = button.parentElement.querySelector("pre").innerText;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(code).then(()=>showToast()).catch(()=>fallbackCopy(code));
+  }else{fallbackCopy(code);}
+}
+function fallbackCopy(code){
+  const area=document.createElement("textarea");
+  area.value=code;area.style.position="fixed";area.style.opacity="0";
+  document.body.appendChild(area);area.select();
+  try{document.execCommand("copy");showToast();}catch(e){alert("Copy failed. Please select and copy the code.");}
+  area.remove();
+}
+function showToast(){
+  const toast=document.getElementById("toast");
+  toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1500);
+}
 </script>
 </body>
 </html>
