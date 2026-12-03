@@ -5,28 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Generative AI Lab – 10 Programs</title>
 <style>
-:root{--bg:#0b1020;--panel:#121a2e;--panel2:#0d1528;--text:#eaf0ff;--muted:#9ba9c7;--accent:#8b7cff;--line:#273451;--green:#80e0b0}
+:root{--bg:#000;--panel:#090909;--panel2:#030303;--text:#f2f2f2;--muted:#a5a5a5;--accent:#8b7cff;--line:#292929;--green:#80e0b0}
 *{box-sizing:border-box}
-body{margin:0;background:linear-gradient(135deg,#090e1c,#111a32);color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{padding:42px 20px 28px;text-align:center;border-bottom:1px solid var(--line)}
+body{margin:0;background:#000;color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:34px 20px 22px;text-align:center;border-bottom:1px solid var(--line);background:#000}
 header h1{margin:0;font-size:clamp(26px,5vw,40px);letter-spacing:.3px}
 header p{color:var(--muted);margin:8px 0 0}
 main{max-width:1000px;margin:28px auto;padding:0 16px 60px}
-.note,.experiment{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:18px 0;padding:20px;box-shadow:0 10px 30px #0002}
+.note,.experiment{background:#080808;border:1px solid var(--line);border-radius:16px;margin:18px 0;padding:20px;box-shadow:0 10px 30px #0002}
 h2{font-size:21px;margin:0 0 12px}
 h3{font-size:15px;margin:18px 0 8px;color:#c9d2ff}
 .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
 .code-wrap{position:relative;margin:10px 0 14px}
-pre{margin:0;padding:18px 16px;background:var(--panel2);border:1px solid #263552;border-radius:12px;overflow:auto;color:#dce7ff;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+pre{margin:0;padding:18px 16px;background:#020202;border:1px solid #263552;border-radius:12px;overflow:auto;color:#dce7ff;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
 .copy{position:absolute;right:9px;top:9px;border:1px solid #58658a;background:#202c49;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px}
-.copy:hover{background:#35456d}
+.copy:hover,.go-top:hover{background:#35456d}
+.top-nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.97);backdrop-filter:blur(10px);border-bottom:1px solid #292929;padding:10px 14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.top-nav a{color:#e8e8ff;text-decoration:none;background:#111;border:1px solid #333;border-radius:8px;padding:6px 11px;font-size:13px;font-weight:650}
+.top-nav a:hover{background:#282044;border-color:#7668db}
+.code-actions{position:absolute;right:9px;top:9px;display:flex;gap:6px}
+.code-actions .copy{position:static}
+.go-top{border:1px solid #58658a;background:#202c49;color:#fff;border-radius:8px;padding:6px 9px;cursor:pointer;font-size:12px}
 .output{background:#081326;border:1px solid #1f3c3a;border-radius:12px;padding:14px 16px;color:var(--green);white-space:pre-wrap;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
 .output-label{color:#9ee7c3;font-weight:650;font-size:13px;margin:14px 0 7px}
 ul{color:var(--muted);padding-left:22px}
 footer{text-align:center;color:var(--muted);padding:20px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263653;color:white;padding:9px 15px;border-radius:9px;opacity:0;transition:.2s;pointer-events:none}
 .toast.show{opacity:1}
-@media(max-width:600px){.note,.experiment{padding:15px}pre{font-size:12px;padding:42px 12px 14px}.copy{top:7px;right:7px}}
+@media(max-width:600px){.note,.experiment{padding:15px}pre{font-size:12px;padding:48px 12px 14px}.code-actions{top:7px;right:7px}}
 </style>
 </head>
 <body>
@@ -34,61 +40,55 @@ footer{text-align:center;color:var(--muted);padding:20px}
 <h1>Generative AI Lab</h1>
 <p>All 10 experiments · Python code and expected outputs · Copy-ready</p>
 </header>
+<nav class="top-nav" aria-label="Experiment shortcuts">
+<a href="#ex1">EX 1</a><a href="#ex2">EX 2</a><a href="#ex3">EX 3</a>
+<a href="#ex4">EX 4</a><a href="#ex5">EX 5</a><a href="#ex6">EX 6</a>
+<a href="#ex7">EX 7</a><a href="#ex8">EX 8</a><a href="#ex9">EX 9</a><a href="#ex10">EX 10</a>
+</nav>
 <main>
 <section class="note">
-<h2>Common Pre-Installation (Google Colab)</h2>
-<p class="meta">Run this single code cell once at the beginning of your Google Colab notebook before executing the 10 experiments.</p>
-<h3>One-time setup code</h3>
-<div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre># GENERATIVE AI - COMMON PRE-INSTALLATION
+<h2>Common pre-installation (for the experiments that need these tools)</h2>
+<p class="meta">Run these setup steps in a Google Colab/Linux notebook. Ollama requires a running local Ollama service; in Colab, additional tunnelling or a suitable runtime may be needed to access it.</p>
+<h3>Step 1 – Install Ollama</h3>
+<div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>!apt-get install -y zstd -qq
+!curl -fsSL https://ollama.com/install.sh | sh</pre></div>
+<h3>Step 2 – Start/check Ollama and download the models</h3>
+<div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>import subprocess, time, requests, ollama
 
-# 1. Install required libraries
-!pip install -q ollama requests fastapi uvicorn httpx sentence-transformers scikit-learn numpy chromadb pypdf langchain-text-splitters rank-bm25
-
-# 2. Install and start Ollama
-!curl -fsSL https://ollama.com/install.sh | sh
-
-import subprocess
-import time
-import requests
-import ollama
-
-# Start Ollama server
-subprocess.Popen(
-    ["ollama", "serve"],
-    stdout=subprocess.DEVNULL,
-    stderr=subprocess.DEVNULL
-)
-
-# Wait for server
-for i in range(30):
+def server_up():
     try:
-        requests.get("http://localhost:11434", timeout=2)
-        break
-    except:
+        return requests.get("http://localhost:11434", timeout=2).status_code == 200
+    except Exception:
+        return False
+
+if not server_up():
+    subprocess.Popen(
+        ["ollama", "serve"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL
+    )
+    for _ in range(30):
+        if server_up():
+            break
         time.sleep(1)
 
-# 3. Download required AI models
-ollama.pull("llama3.2:1b")
-ollama.pull("llama3.2:3b")
+print("Ollama server running:", server_up())
 
-# 4. Check installation
-print("Ollama Status:", requests.get(
-    "http://localhost:11434"
-).status_code)
+for m in ["llama3.2:1b", "llama3.2:3b"]:
+    if m not in [x["model"] for x in ollama.list()["models"]]:
+        print("Pulling", m)
+        ollama.pull(m)
 
-print("Installed Models:")
-for model in ollama.list()["models"]:
-    print(model["model"])
-
-print("\\nAll Generative AI Libraries Installed Successfully!")</pre></div>
-<p class="meta">Note: Run this cell in a fresh Colab runtime. The Ollama server is started inside the runtime; the FastAPI app from Experiment 1 is launched separately when needed.</p>
+print("Models:", [x["model"] for x in ollama.list()["models"]])</pre></div>
+<h3>Step 3 – Install Python libraries</h3>
+<div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>!pip install -q ollama requests fastapi uvicorn httpx sentence-transformers scikit-learn numpy chromadb pypdf langchain-text-splitters rank-bm25</pre></div>
 </section>
 
 <!-- EXPERIMENT 1 -->
-<section class="experiment">
+<section class="experiment" id="ex1">
 <div class="meta">EXPERIMENT 01</div><h2>Local LLM Integration</h2>
 <h3>Code</h3>
-<div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama, requests
+<div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>import ollama, requests
 
 # Method 1: REST API
 data = {
@@ -129,9 +129,9 @@ Browser: http://localhost:8000/ask?prompt=Hello
 </section>
 
 <!-- EXPERIMENT 2 -->
-<section class="experiment">
+<section class="experiment" id="ex2">
 <div class="meta">EXPERIMENT 02</div><h2>Text Similarity Analysis</h2>
-<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>from sentence_transformers import SentenceTransformer
+<h3>Code</h3><div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
@@ -152,9 +152,9 @@ print(cosine_similarity(vectors).round(2))</pre></div>
 </section>
 
 <!-- EXPERIMENT 3 -->
-<section class="experiment">
+<section class="experiment" id="ex3">
 <div class="meta">EXPERIMENT 03</div><h2>Vector Database Setup</h2>
-<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import chromadb
+<h3>Code</h3><div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>import chromadb
 from sentence_transformers import SentenceTransformer
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
@@ -182,9 +182,9 @@ print(res["documents"][0])</pre></div>
 </section>
 
 <!-- EXPERIMENT 4 -->
-<section class="experiment">
+<section class="experiment" id="ex4">
 <div class="meta">EXPERIMENT 04</div><h2>Document Processing</h2>
-<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>from langchain_text_splitters import RecursiveCharacterTextSplitter
+<h3>Code</h3><div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 text = """Generative AI creates new content such as text, images and code.
 
@@ -212,9 +212,9 @@ for c in chunks:
 </section>
 
 <!-- EXPERIMENT 5 -->
-<section class="experiment">
+<section class="experiment" id="ex5">
 <div class="meta">EXPERIMENT 05</div><h2>Basic RAG System</h2>
-<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import chromadb, ollama
+<h3>Code</h3><div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>import chromadb, ollama
 from sentence_transformers import SentenceTransformer
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
@@ -248,9 +248,9 @@ print(ollama.chat(model="llama3.2:3b", messages=msg)["message"]["content"])</pre
 </section>
 
 <!-- EXPERIMENT 6 -->
-<section class="experiment">
+<section class="experiment" id="ex6">
 <div class="meta">EXPERIMENT 06</div><h2>Advanced Search RAG</h2>
-<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama
+<h3>Code</h3><div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>import ollama
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer, util
 
@@ -286,9 +286,9 @@ Best match: Hybrid search combines keyword search and vector search.</div>
 </section>
 
 <!-- EXPERIMENT 7 -->
-<section class="experiment">
+<section class="experiment" id="ex7">
 <div class="meta">EXPERIMENT 07</div><h2>Chat Memory System</h2>
-<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama, json
+<h3>Code</h3><div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>import ollama, json
 
 history = []  # Memory = list of all messages
 
@@ -316,9 +316,9 @@ Messages remembered: 4</div>
 </section>
 
 <!-- EXPERIMENT 8 -->
-<section class="experiment">
+<section class="experiment" id="ex8">
 <div class="meta">EXPERIMENT 08</div><h2>RAG Performance Evaluation</h2>
-<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import numpy as np
+<h3>Code</h3><div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>import numpy as np
 from sentence_transformers import SentenceTransformer, util
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
@@ -364,9 +364,9 @@ Answer similarity: 0.93</div>
 </section>
 
 <!-- EXPERIMENT 9 -->
-<section class="experiment">
+<section class="experiment" id="ex9">
 <div class="meta">EXPERIMENT 09</div><h2>Intelligent AI Agent</h2>
-<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama
+<h3>Code</h3><div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>import ollama
 from datetime import datetime
 
 def ask(prompt):
@@ -409,9 +409,9 @@ The current time is 14:32.</div>
 </section>
 
 <!-- EXPERIMENT 10 -->
-<section class="experiment">
+<section class="experiment" id="ex10">
 <div class="meta">EXPERIMENT 10</div><h2>Multi-Agent System</h2>
-<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama
+<h3>Code</h3><div class="code-wrap"><div class="code-actions"><button class="go-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Go to top" aria-label="Go to top">↑ Top</button><button class="copy" onclick="copyCode(this)">Copy code</button></div><pre>import ollama
 
 def agent(role, task):
     r = ollama.chat(
@@ -440,32 +440,4 @@ print("\\nReviewer:\\n", review)</pre></div>
 
 Writer:
 RAG reduces hallucination by using real documents to answer. It can use private or recent data
-without retraining the model. It can also show its sources, which builds trust.
-
-Reviewer:
-Add one example of where RAG is used, such as a company help-desk chatbot.</div>
-</section>
-</main>
-<footer>Generative AI Practical – Code & Output Reference</footer>
-<div class="toast" id="toast">Code copied!</div>
-<script>
-function copyCode(button){
-  const code = button.parentElement.querySelector("pre").innerText;
-  if(navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(code).then(()=>showToast()).catch(()=>fallbackCopy(code));
-  }else{fallbackCopy(code);}
-}
-function fallbackCopy(code){
-  const area=document.createElement("textarea");
-  area.value=code;area.style.position="fixed";area.style.opacity="0";
-  document.body.appendChild(area);area.select();
-  try{document.execCommand("copy");showToast();}catch(e){alert("Copy failed. Please select and copy the code.");}
-  area.remove();
-}
-function showToast(){
-  const toast=document.getElementById("toast");
-  toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1500);
-}
-</script>
-</body>
-</html>
+    
