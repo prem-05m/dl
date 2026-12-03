@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generative AI Lab – 10 Programs</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#0d1528;--text:#eaf0ff;--muted:#9ba9c7;--accent:#8b7cff;--line:#273451;--green:#80e0b0}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#090e1c,#111a32);color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{padding:42px 20px 28px;text-align:center;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:clamp(26px,5vw,40px);letter-spacing:.3px}
+header p{color:var(--muted);margin:8px 0 0}
+main{max-width:1000px;margin:28px auto;padding:0 16px 60px}
+.note,.experiment{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:18px 0;padding:20px;box-shadow:0 10px 30px #0002}
+h2{font-size:21px;margin:0 0 12px}
+h3{font-size:15px;margin:18px 0 8px;color:#c9d2ff}
+.meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+.code-wrap{position:relative;margin:10px 0 14px}
+pre{margin:0;padding:18px 16px;background:var(--panel2);border:1px solid #263552;border-radius:12px;overflow:auto;color:#dce7ff;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}
+.copy{position:absolute;right:9px;top:9px;border:1px solid #58658a;background:#202c49;color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px}
+.copy:hover{background:#35456d}
+.output{background:#081326;border:1px solid #1f3c3a;border-radius:12px;padding:14px 16px;color:var(--green);white-space:pre-wrap;font:13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.output-label{color:#9ee7c3;font-weight:650;font-size:13px;margin:14px 0 7px}
+ul{color:var(--muted);padding-left:22px}
+footer{text-align:center;color:var(--muted);padding:20px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263653;color:white;padding:9px 15px;border-radius:9px;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:600px){.note,.experiment{padding:15px}pre{font-size:12px;padding:42px 12px 14px}.copy{top:7px;right:7px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Generative AI Lab</h1>
+<p>All 10 experiments · Python code and expected outputs · Copy-ready</p>
+</header>
+<main>
+<section class="note">
+<h2>Common Pre-Installation (Google Colab)</h2>
+<p class="meta">Run this single code cell once at the beginning of your Google Colab notebook before executing the 10 experiments.</p>
+<h3>One-time setup code</h3>
+<div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre># GENERATIVE AI - COMMON PRE-INSTALLATION
+
+# 1. Install required libraries
+!pip install -q ollama requests fastapi uvicorn httpx sentence-transformers scikit-learn numpy chromadb pypdf langchain-text-splitters rank-bm25
+
+# 2. Install and start Ollama
+!curl -fsSL https://ollama.com/install.sh | sh
+
+import subprocess
+import time
+import requests
+import ollama
+
+# Start Ollama server
+subprocess.Popen(
+    ["ollama", "serve"],
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL
+)
+
+# Wait for server
+for i in range(30):
+    try:
+        requests.get("http://localhost:11434", timeout=2)
+        break
+    except:
+        time.sleep(1)
+
+# 3. Download required AI models
+ollama.pull("llama3.2:1b")
+ollama.pull("llama3.2:3b")
+
+# 4. Check installation
+print("Ollama Status:", requests.get(
+    "http://localhost:11434"
+).status_code)
+
+print("Installed Models:")
+for model in ollama.list()["models"]:
+    print(model["model"])
+
+print("\\nAll Generative AI Libraries Installed Successfully!")</pre></div>
+<p class="meta">Note: Run this cell in a fresh Colab runtime. The Ollama server is started inside the runtime; the FastAPI app from Experiment 1 is launched separately when needed.</p>
+</section>
+
+<!-- EXPERIMENT 1 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 01</div><h2>Local LLM Integration</h2>
+<h3>Code</h3>
+<div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama, requests
+
+# Method 1: REST API
+data = {
+    "model": "llama3.2:1b",
+    "prompt": "What is Generative AI?",
+    "stream": False
+}
+r = requests.post("http://localhost:11434/api/generate", json=data)
+print(r.json()["response"])
+
+# Method 2: Python client
+res = ollama.chat(
+    model="llama3.2:1b",
+    messages=[{"role": "user", "content": "Name two uses of embeddings."}]
+)
+print(res["message"]["content"])
+
+# Method 3: Our own API using FastAPI (save as local_llm.py)
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/ask")
+def ask(prompt: str):
+    res = ollama.chat(
+        model="llama3.2:1b",
+        messages=[{"role": "user", "content": prompt}]
+    )
+    return {"answer": res["message"]["content"]}
+
+# Run in terminal:
+# uvicorn local_llm:app --port 8000</pre></div>
+<div class="output-label">Expected output (sample)</div><div class="output">Generative AI is AI that creates new content such as text, images and code.
+Embeddings are used for semantic search and for comparing text similarity.
+
+Browser: http://localhost:8000/ask?prompt=Hello
+{"answer":"Hello! How can I help you today?"}</div>
+</section>
+
+<!-- EXPERIMENT 2 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 02</div><h2>Text Similarity Analysis</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>from sentence_transformers import SentenceTransformer
+from sklearn.metrics.pairwise import cosine_similarity
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+
+sentences = [
+    "The cat sits on the mat.",
+    "A kitten is resting on the rug.",
+    "Stock markets fell sharply today."
+]
+
+vectors = model.encode(sentences)  # text to numbers
+print("Vector shape:", vectors.shape)
+print(cosine_similarity(vectors).round(2))</pre></div>
+<div class="output-label">Output</div><div class="output">Vector shape: (3, 384)
+[[1.   0.66 0.04]
+ [0.66 1.   0.05]
+ [0.04 0.05 1.  ]]</div>
+</section>
+
+<!-- EXPERIMENT 3 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 03</div><h2>Vector Database Setup</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import chromadb
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+col = chromadb.Client().get_or_create_collection("docs")
+
+docs = [
+    "Python is used for data science.",
+    "The Eiffel Tower is in Paris.",
+    "Vector databases store embeddings.",
+    "Mount Everest is the highest mountain."
+]
+
+# Store documents and embeddings
+col.add(
+    ids=["1", "2", "3", "4"],
+    documents=docs,
+    embeddings=model.encode(docs).tolist()
+)
+
+# Search
+q = model.encode(["Where do we store embeddings?"]).tolist()
+res = col.query(query_embeddings=q, n_results=2)
+print(res["documents"][0])</pre></div>
+<div class="output-label">Output</div><div class="output">['Vector databases store embeddings.', 'Python is used for data science.']</div>
+</section>
+
+<!-- EXPERIMENT 4 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 04</div><h2>Document Processing</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+text = """Generative AI creates new content such as text, images and code.
+
+RAG retrieves relevant documents and gives them to an LLM to answer questions.
+
+Embeddings convert text into numbers so that similar meanings are close together."""
+
+# To read a PDF instead:
+# from pypdf import PdfReader
+# text = "".join(p.extract_text() for p in PdfReader("file.pdf").pages)
+
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=100,
+    chunk_overlap=10
+)
+chunks = splitter.split_text(text)
+
+print("Total chunks:", len(chunks))
+for c in chunks:
+    print("-", c)</pre></div>
+<div class="output-label">Output</div><div class="output">Total chunks: 3
+- Generative AI creates new content such as text, images and code.
+- RAG retrieves relevant documents and gives them to an LLM to answer questions.
+- Embeddings convert text into numbers so that similar meanings are close together.</div>
+</section>
+
+<!-- EXPERIMENT 5 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 05</div><h2>Basic RAG System</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import chromadb, ollama
+from sentence_transformers import SentenceTransformer
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+col = chromadb.Client().get_or_create_collection("rag")
+
+# 1) Store chunks
+chunks = [
+    "RAG retrieves documents and uses them to answer questions.",
+    "ChromaDB is a vector database that stores embeddings.",
+    "Ollama runs large language models on a local computer."
+]
+col.add(
+    ids=["0", "1", "2"],
+    documents=chunks,
+    embeddings=model.encode(chunks).tolist()
+)
+
+# 2) Retrieve
+question = "What is ChromaDB?"
+res = col.query(
+    query_embeddings=model.encode([question]).tolist(),
+    n_results=1
+)
+context = res["documents"][0][0]
+
+# 3) Generate
+prompt = f"Answer using only this context:\\n{context}\\n\\nQuestion: {question}"
+msg = [{"role": "user", "content": prompt}]
+print(ollama.chat(model="llama3.2:3b", messages=msg)["message"]["content"])</pre></div>
+<div class="output-label">Output</div><div class="output">ChromaDB is a vector database that stores embeddings.</div>
+</section>
+
+<!-- EXPERIMENT 6 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 06</div><h2>Advanced Search RAG</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama
+from rank_bm25 import BM25Okapi
+from sentence_transformers import SentenceTransformer, util
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+docs = [
+    "BM25 is a keyword search method.",
+    "Embeddings capture the meaning of text.",
+    "Hybrid search combines keyword search and vector search.",
+    "Ollama runs LLMs locally."
+]
+
+# 1) Query rewriting using the LLM
+question = "how to mix keyword and meaning based search?"
+r = ollama.chat(
+    model="llama3.2:3b",
+    messages=[{
+        "role": "user",
+        "content": "Rewrite as one short search query: " + question
+    }]
+)
+query = r["message"]["content"].strip()
+print("Rewritten query:", query)
+
+# 2) Keyword scores (BM25) and vector scores
+kw = BM25Okapi([d.lower().split() for d in docs]).get_scores(query.lower().split())
+vec = util.cos_sim(model.encode(query), model.encode(docs))[0].numpy()
+
+# 3) Hybrid score = 50% keyword + 50% vector
+hybrid = 0.5 * (kw / (kw.max() or 1)) + 0.5 * vec
+print("Best match:", docs[hybrid.argmax()])</pre></div>
+<div class="output-label">Output (sample; LLM wording may vary)</div><div class="output">Rewritten query: hybrid search combining keyword and semantic search
+Best match: Hybrid search combines keyword search and vector search.</div>
+</section>
+
+<!-- EXPERIMENT 7 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 07</div><h2>Chat Memory System</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama, json
+
+history = []  # Memory = list of all messages
+
+def chat(user_text):
+    history.append({"role": "user", "content": user_text})
+    reply = ollama.chat(
+        model="llama3.2:3b",
+        messages=history
+    )["message"]["content"]
+    history.append({"role": "assistant", "content": reply})
+    return reply
+
+print(chat("Hi, my name is Ravi."))
+print(chat("What is my name?"))
+
+# Save memory to a file
+json.dump(history, open("memory.json", "w"))
+
+# Load it back later
+history = json.load(open("memory.json"))
+print("Messages remembered:", len(history))</pre></div>
+<div class="output-label">Output (sample)</div><div class="output">Nice to meet you, Ravi! How can I help you today?
+Your name is Ravi.
+Messages remembered: 4</div>
+</section>
+
+<!-- EXPERIMENT 8 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 08</div><h2>RAG Performance Evaluation</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import numpy as np
+from sentence_transformers import SentenceTransformer, util
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
+docs = [
+    "RAG stands for Retrieval-Augmented Generation.",
+    "ChromaDB is a vector database.",
+    "Cosine similarity measures the angle between two vectors."
+]
+doc_emb = model.encode(docs)
+
+# Test set: (question, index of the correct document)
+tests = [
+    ("What does RAG stand for?", 0),
+    ("Which database stores vectors?", 1),
+    ("How do we measure the angle between vectors?", 2),
+    ("Name a way to stop made-up answers", 0)
+]
+
+hits, rr = [], []
+for question, correct in tests:
+    scores = util.cos_sim(model.encode(question), doc_emb)[0]
+    ranking = scores.argsort(descending=True).tolist()  # Best first
+    rank = ranking.index(correct) + 1
+    hits.append(rank <= 2)  # Correct document in top 2?
+    rr.append(1 / rank)     # Reciprocal rank
+    print(f"{question:<46} rank of correct doc = {rank}")
+
+print("Hit Rate@2:", np.mean(hits))
+print("MRR      :", round(np.mean(rr), 2))
+
+# Generation quality: generated answer vs reference answer
+generated = "RAG means Retrieval-Augmented Generation."
+reference = "RAG stands for Retrieval-Augmented Generation."
+sim = util.cos_sim(model.encode(generated), model.encode(reference))
+print("Answer similarity:", round(float(sim), 2))</pre></div>
+<div class="output-label">Output</div><div class="output">What does RAG stand for?                       rank of correct doc = 1
+Which database stores vectors?                 rank of correct doc = 1
+How do we measure the angle between vectors?   rank of correct doc = 1
+Name a way to stop made-up answers             rank of correct doc = 3
+Hit Rate@2: 0.75
+MRR      : 0.83
+Answer similarity: 0.93</div>
+</section>
+
+<!-- EXPERIMENT 9 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 09</div><h2>Intelligent AI Agent</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama
+from datetime import datetime
+
+def ask(prompt):
+    r = ollama.chat(
+        model="llama3.2:3b",
+        options={"temperature": 0},
+        messages=[{"role": "user", "content": prompt}]
+    )
+    return r["message"]["content"].strip()
+
+tools = {
+    "calculator": lambda x: str(eval(x, {"__builtins__": {}})),
+    "time": lambda x: datetime.now().strftime("%H:%M")
+}
+
+def agent(question):
+    # THINK: The LLM chooses a tool
+    choice = ask(
+        "Tools: calculator (input: maths expression), time (no input).\\n"
+        "Reply ONLY as tool|input, for example calculator|2+3\\n"
+        "Question: " + question
+    )
+    name, _, arg = choice.partition("|")
+
+    # ACT: Run the tool
+    result = tools[name.strip()](arg.strip())
+    print("Tool used:", name, "| Result:", result)
+
+    # ANSWER: LLM writes the final answer
+    return ask(
+        f"Question: {question}\\nTool result: {result}\\nAnswer in one sentence."
+    )
+
+print(agent("What is 25 * 4 + 10?"))
+print(agent("What time is it now?"))</pre></div>
+<div class="output-label">Output (time depends on when you run it)</div><div class="output">Tool used: calculator | Result: 110
+25 * 4 + 10 equals 110.
+Tool used: time | Result: 14:32
+The current time is 14:32.</div>
+</section>
+
+<!-- EXPERIMENT 10 -->
+<section class="experiment">
+<div class="meta">EXPERIMENT 10</div><h2>Multi-Agent System</h2>
+<h3>Code</h3><div class="code-wrap"><button class="copy" onclick="copyCode(this)">Copy code</button><pre>import ollama
+
+def agent(role, task):
+    r = ollama.chat(
+        model="llama3.2:3b",
+        messages=[
+            {"role": "system", "content": role},
+            {"role": "user", "content": task}
+        ]
+    )
+    return r["message"]["content"].strip()
+
+topic = "Benefits of RAG"
+
+facts = agent("You are a researcher. Give 3 short facts.", topic)
+print("Researcher:\\n", facts)
+
+article = agent("You are a writer. Write a short paragraph from the facts.", facts)
+print("\\nWriter:\\n", article)
+
+review = agent("You are a reviewer. Give one suggestion to improve the text.", article)
+print("\\nReviewer:\\n", review)</pre></div>
+<div class="output-label">Output (sample; LLM wording may vary)</div><div class="output">Researcher:
+- RAG reduces hallucination.
+- It uses private or recent data without retraining.
+- It can show the sources of an answer.
+
+Writer:
+RAG reduces hallucination by using real documents to answer. It can use private or recent data
+without retraining the model. It can also show its sources, which builds trust.
+
+Reviewer:
+Add one example of where RAG is used, such as a company help-desk chatbot.</div>
+</section>
+</main>
+<footer>Generative AI Practical – Code & Output Reference</footer>
+<div class="toast" id="toast">Code copied!</div>
+<script>
+function copyCode(button){
+  const code = button.parentElement.querySelector("pre").innerText;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(code).then(()=>showToast()).catch(()=>fallbackCopy(code));
+  }else{fallbackCopy(code);}
+}
+function fallbackCopy(code){
+  const area=document.createElement("textarea");
+  area.value=code;area.style.position="fixed";area.style.opacity="0";
+  document.body.appendChild(area);area.select();
+  try{document.execCommand("copy");showToast();}catch(e){alert("Copy failed. Please select and copy the code.");}
+  area.remove();
+}
+function showToast(){
+  const toast=document.getElementById("toast");
+  toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1500);
+}
+</script>
+</body>
+</html>
